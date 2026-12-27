@@ -1,103 +1,40 @@
-
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1420">
-<title>РАДАР РФ</title>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1420"><title>РАДАР РФ</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1420;color:#eef5ff;font-family:Arial,sans-serif}
-header{padding:22px 18px;background:#142437;border-bottom:1px solid #29415a}
-h1{margin:0;color:#61caff;letter-spacing:2px}
-header p{color:#9db2c7;font-size:13px}
-nav{display:flex;position:sticky;top:0;background:#142437}
-nav button{flex:1;padding:16px 3px;background:none;border:0;color:#aabbd0;font-size:13px}
-nav button.active{color:#61caff;border-bottom:2px solid #61caff}
-main{padding:18px;max-width:650px;margin:auto}
-.card{background:#142437;border:1px solid #29415a;border-radius:16px;padding:17px;margin:14px 0}
-.tag{color:#ffd477;font-size:11px;font-weight:bold}
-h2{font-size:21px}
-p{line-height:1.5;color:#b5c8dc}
-.stat{font-size:25px;color:#61caff;font-weight:bold}
-button{cursor:pointer}
-.page{display:none}
-.page.active{display:block}
-footer{text-align:center;color:#71869b;font-size:11px;padding:25px}
-</style>
-</head>
-<body>
-<header>
-<h1>📡 РАДАР РФ</h1>
-<p>Публичная информация о безопасности</p>
-<span class="tag">● ДЕМОНСТРАЦИОННЫЙ РЕЖИМ</span>
-</header>
-
-<nav>
-<button class="active" onclick="showPage('home',this)">Главная</button>
-<button onclick="showPage('map',this)">Карта</button>
-<button onclick="showPage('news',this)">Лента</button>
-<button onclick="showPage('settings',this)">Настройки</button>
-</nav>
-
+*{box-sizing:border-box}body{margin:0;background:#08111d;color:#edf5ff;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:22px 18px;background:#0d1928;border-bottom:1px solid #29415b}
+h1{margin:0;color:#62d3ff;letter-spacing:2px;font-size:22px}.sub,p{color:#9bb0c6}.sub{font-size:13px}
+.demo{display:inline-block;margin-top:14px;padding:5px 10px;border:1px solid #80633b;border-radius:20px;color:#ffd27a;font-size:11px;font-weight:bold}
+nav{display:flex;position:sticky;top:0;background:#0d1928;padding:7px;gap:4px}
+nav button{flex:1;background:none;border:0;color:#9bb0c6;padding:13px 3px;border-radius:9px}
+nav button.active{background:#17334a;color:#62d3ff}
+main{max-width:720px;margin:auto;padding:16px}.page{display:none}.page.active{display:block}
+.card{background:#14263a;border:1px solid #29415b;border-radius:16px;padding:17px;margin:13px 0}
+.eyebrow{font-size:11px;color:#62d3ff;font-weight:bold;letter-spacing:1px}h2{font-size:19px;margin:7px 0}
+.status{font-weight:bold}.dot{display:inline-block;width:9px;height:9px;background:#ffd27a;border-radius:50%;margin-right:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#0d1a29;padding:13px;border:1px solid #29415b;border-radius:12px}
+.metric strong{display:block;color:#62d3ff;font-size:22px}.metric span,.note{font-size:12px;color:#9bb0c6}
+.item{border-top:1px solid #29415b;padding:13px 0}.tag{font-size:10px;border:1px solid #52677d;border-radius:20px;padding:3px 8px;color:#c5d5e5}
+select{background:#0c1a29;color:white;border:1px solid #3b5873;border-radius:9px;padding:11px;font:inherit}
+footer{text-align:center;padding:25px;color:#748ba2;font-size:11px}
+</style></head><body>
+<header><h1>📡 РАДАР РФ</h1><div class="sub">Публичная информация о безопасности</div>
+<div class="demo">● ДЕМО-РЕЖИМ · НЕ ДЛЯ ЭКСТРЕННОГО ОПОВЕЩЕНИЯ</div></header>
+<nav><button class="active" data-page="home">Обзор</button><button data-page="regions">Регионы</button><button data-page="feed">Сообщения</button><button data-page="settings">Настройки</button></nav>
 <main>
-<section id="home" class="page active">
-<div class="card">
-<span class="tag">ТЕСТОВЫЙ РЕЖИМ</span>
-<h2>Добро пожаловать!</h2>
-<p>Здесь будут отображаться проверенные публичные предупреждения и официальные сообщения о безопасности.</p>
-</div>
-<div class="card">
-<p>Интервал обновления</p>
-<div class="stat">30 минут</div>
-<p>Плановое обновление данных</p>
-</div>
-<div class="card">
-<p>Подключённые источники</p>
-<div class="stat">0</div>
-<p>Реальные источники пока не подключены.</p>
-</div>
-</section>
-
-<section id="map" class="page">
-<div class="card">
-<h2>🗺️ Карта регионов</h2>
-<p>Здесь будет карта России с общими публичными предупреждениями на уровне регионов.</p>
-<span class="tag">КАРТА ПОКА НЕ ПОДКЛЮЧЕНА</span>
-</div>
-</section>
-
-<section id="news" class="page">
-<div class="card">
-<h2>📰 Лента сообщений</h2>
-<p>Пока нет подключённых источников.</p>
-<p>Каждое сообщение будет содержать дату, время и ссылку на оригинал.</p>
-</div>
-</section>
-
-<section id="settings" class="page">
-<div class="card">
-<h2>⚙️ Настройки</h2>
-<p>Интервал обновления</p>
-<select id="interval" style="padding:12px;background:#1b3047;color:white;border-radius:8px">
-<option>30 минут</option>
-<option>60 минут</option>
-</select>
-<p><label><input type="checkbox" checked> Показывать отметку ДЕМО</label></p>
-</div>
-</section>
-</main>
-
-<footer>РАДАР РФ • Версия 0.1 • Демонстрационные данные</footer>
-
+<section class="page active" id="home"><div class="card"><div class="eyebrow">СОСТОЯНИЕ СИСТЕМЫ</div><h2>Источники пока не подключены</h2>
+<div class="status"><span class="dot"></span>Нет проверенных актуальных данных</div>
+<p>Это макет интерфейса. Он не получает сообщения из Telegram и не подтверждает наличие или отсутствие опасности.</p></div>
+<div class="grid"><div class="metric"><strong>0</strong><span>подключённых источников</span></div><div class="metric"><strong>30 мин</strong><span>выбранный интервал проверки</span></div></div>
+<div class="card"><div class="eyebrow">ВАЖНО</div><h2>Проверяйте официальные предупреждения</h2><p>При возможной угрозе ориентируйтесь на уведомления местных органов власти и экстренных служб. Не полагайтесь на этот демонстрационный сайт.</p></div></section>
+<section class="page" id="regions"><div class="card"><div class="eyebrow">РЕГИОНАЛЬНЫЙ ОБЗОР</div><h2>Список регионов</h2><p>Региональные данные не загружены. Здесь будут отображаться только общие официальные сообщения без координат, маршрутов или сведений о военных объектах.</p><div class="item"><b>Все регионы</b><p>Нет подключённых проверенных сообщений.</p><span class="tag">НЕТ ДАННЫХ</span></div></div></section>
+<section class="page" id="feed"><div class="card"><div class="eyebrow">ЛЕНТА</div><h2>Публичные сообщения</h2><p>Лента пуста: источники ещё не настроены.</p><div class="item"><b>Здесь появятся проверенные сообщения</b><p>Для каждого сообщения будут указаны время публикации, регион, источник и ссылка на оригинал.</p><span class="tag">ОЖИДАЕТ ПОДКЛЮЧЕНИЯ</span></div></div></section>
+<section class="page" id="settings"><div class="card"><div class="eyebrow">ПАРАМЕТРЫ</div><h2>Настройки обновления</h2><p>Интервал проверки в будущей версии:</p><select id="interval"><option>30 минут</option><option>60 минут</option><option>120 минут</option></select><p id="chosen">Выбран интервал: 30 минут.</p><p class="note">Сейчас таймер не загружает данные. Изменяется только отображаемая настройка.</p></div>
+<div class="card"><h2>Источники</h2><p>В будущем подключайте только официальные и проверяемые каналы органов власти и экстренных служб. Неофициальные сообщения могут быть ошибочными или устаревшими.</p></div></section>
+</main><footer>РАДАР РФ · Прототип интерфейса · Версия 0.1<br>Демонстрационные данные. Не является официальной системой оповещения.</footer>
 <script>
-function showPage(id,button){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- button.classList.add('active');
-}
-</script>
-</body>
-</html>
+const bs=[...document.querySelectorAll('nav button')];bs.forEach(b=>b.onclick=()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));bs.forEach(x=>x.classList.remove('active'));document.getElementById(b.dataset.page).classList.add('active');b.classList.add('active');window.scrollTo(0,0)});
+document.getElementById('interval').onchange=e=>document.getElementById('chosen').textContent='Выбран интервал: '+e.target.value+'.';
+</script></body></html>
