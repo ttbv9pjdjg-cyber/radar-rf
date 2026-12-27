@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1420">
+<title>РАДАР РФ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1420;color:#eef5ff;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#142437;border-bottom:1px solid #29415a}
+h1{margin:0;color:#61caff;letter-spacing:2px}
+header p{color:#9db2c7;font-size:13px}
+nav{display:flex;position:sticky;top:0;background:#142437}
+nav button{flex:1;padding:16px 3px;background:none;border:0;color:#aabbd0;font-size:13px}
+nav button.active{color:#61caff;border-bottom:2px solid #61caff}
+main{padding:18px;max-width:650px;margin:auto}
+.card{background:#142437;border:1px solid #29415a;border-radius:16px;padding:17px;margin:14px 0}
+.tag{color:#ffd477;font-size:11px;font-weight:bold}
+h2{font-size:21px}
+p{line-height:1.5;color:#b5c8dc}
+.stat{font-size:25px;color:#61caff;font-weight:bold}
+button{cursor:pointer}
+.page{display:none}
+.page.active{display:block}
+footer{text-align:center;color:#71869b;font-size:11px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>📡 РАДАР РФ</h1>
+<p>Публичная информация о безопасности</p>
+<span class="tag">● ДЕМОНСТРАЦИОННЫЙ РЕЖИМ</span>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">Главная</button>
+<button onclick="showPage('map',this)">Карта</button>
+<button onclick="showPage('news',this)">Лента</button>
+<button onclick="showPage('settings',this)">Настройки</button>
+</nav>
+
+<main>
+<section id="home" class="page active">
+<div class="card">
+<span class="tag">ТЕСТОВЫЙ РЕЖИМ</span>
+<h2>Добро пожаловать!</h2>
+<p>Здесь будут отображаться проверенные публичные предупреждения и официальные сообщения о безопасности.</p>
+</div>
+<div class="card">
+<p>Интервал обновления</p>
+<div class="stat">30 минут</div>
+<p>Плановое обновление данных</p>
+</div>
+<div class="card">
+<p>Подключённые источники</p>
+<div class="stat">0</div>
+<p>Реальные источники пока не подключены.</p>
+</div>
+</section>
+
+<section id="map" class="page">
+<div class="card">
+<h2>🗺️ Карта регионов</h2>
+<p>Здесь будет карта России с общими публичными предупреждениями на уровне регионов.</p>
+<span class="tag">КАРТА ПОКА НЕ ПОДКЛЮЧЕНА</span>
+</div>
+</section>
+
+<section id="news" class="page">
+<div class="card">
+<h2>📰 Лента сообщений</h2>
+<p>Пока нет подключённых источников.</p>
+<p>Каждое сообщение будет содержать дату, время и ссылку на оригинал.</p>
+</div>
+</section>
+
+<section id="settings" class="page">
+<div class="card">
+<h2>⚙️ Настройки</h2>
+<p>Интервал обновления</p>
+<select id="interval" style="padding:12px;background:#1b3047;color:white;border-radius:8px">
+<option>30 минут</option>
+<option>60 минут</option>
+</select>
+<p><label><input type="checkbox" checked> Показывать отметку ДЕМО</label></p>
+</div>
+</section>
+</main>
+
+<footer>РАДАР РФ • Версия 0.1 • Демонстрационные данные</footer>
+
+<script>
+function showPage(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ button.classList.add('active');
+}
+</script>
+</body>
+</html>
